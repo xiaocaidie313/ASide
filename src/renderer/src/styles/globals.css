@@ -1,0 +1,79 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --background: oklch(0.984 0.004 85);
+  --foreground: oklch(0.234 0.02 165);
+  --card: oklch(0.994 0.003 85);
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: oklch(0.366 0.067 170);
+  --primary-foreground: oklch(0.984 0.008 155);
+  --secondary: oklch(0.939 0.012 160);
+  --secondary-foreground: var(--foreground);
+  --muted: oklch(0.943 0.007 85);
+  --muted-foreground: oklch(0.449 0.026 165);
+  --accent: var(--secondary);
+  --accent-foreground: var(--secondary-foreground);
+  --destructive: oklch(0.52 0.185 28);
+  --border: oklch(0.875 0.013 98);
+  --input: oklch(0.666 0.021 155);
+  --ring: oklch(0.495 0.087 171);
+  --radius: 0.5rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --background: oklch(0.19 0.012 165);
+    --foreground: oklch(0.928 0.013 149);
+    --card: oklch(0.228 0.014 165);
+    --primary: oklch(0.772 0.083 162);
+    --primary-foreground: oklch(0.211 0.025 168);
+    --secondary: oklch(0.293 0.024 166);
+    --muted: oklch(0.258 0.013 160);
+    --muted-foreground: oklch(0.718 0.022 156);
+    --destructive: oklch(0.713 0.144 25);
+    --border: oklch(0.35 0.02 161);
+    --input: oklch(0.53 0.033 162);
+    --ring: oklch(0.709 0.085 166);
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --font-sans: system-ui, 'Segoe UI', 'Microsoft YaHei UI', sans-serif;
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --shadow-xs: 0 1px 2px oklch(0 0 0 / 0.08);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground;
+  }
+}

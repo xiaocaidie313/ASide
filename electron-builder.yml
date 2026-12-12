@@ -1,0 +1,14 @@
+appId: com.aside.desktop
+productName: Aside
+directories:
+  output: dist
+files:
+  - out/**
+  - '!node_modules/**'
+npmRebuild: false
+win:
+  target: nsis
+mac:
+  target: dmg
+linux:
+  target: AppImage
